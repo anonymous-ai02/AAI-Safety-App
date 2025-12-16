@@ -59,4 +59,4 @@ If the user feels unsafe but cannot react later, a 10-second auto-trigger activa
 
 
 ## 👤 Author
-Built for hackathon by om tiwari 
+Built by om tiwari 
