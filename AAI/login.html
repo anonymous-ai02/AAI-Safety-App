@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AAI – Login</title>
+</head>
+
+<body>
+
+  <h1>AAI</h1>
+  <p>AI Assisted Emergency Safety System</p>
+
+  <h3>Login with OTP (Demo)</h3>
+
+  <input type="text" id="phone" placeholder="Enter phone number">
+  <br><br>
+
+  <button id="sendOtpBtn">Send OTP</button>
+
+  <p id="otpInfo" style="color:gray;"></p>
+
+  <br>
+
+  <input type="text" id="otpInput" placeholder="Enter OTP" style="display:none;">
+  <br><br>
+
+  <button id="verifyOtpBtn" style="display:none;">Verify OTP</button>
+
+  <p id="loginStatus"></p>
+
+  <p style="font-size:12px; color:gray;">
+    *Real SMS OTP is supported in the mobile app version
+  </p>
+
+  <script>
+    let generatedOtp = "";
+
+    document.getElementById("sendOtpBtn").onclick = function () {
+      const phone = document.getElementById("phone").value.trim();
+
+      if (phone === "") {
+        document.getElementById("loginStatus").innerText =
+          "❌ Please enter phone number";
+        return;
+      }
+
+      // Generate demo OTP
+      generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+
+      document.getElementById("otpInfo").innerText =
+        "📩 Demo OTP (shown for hackathon): " + generatedOtp;
+
+      document.getElementById("otpInput").style.display = "block";
+      document.getElementById("verifyOtpBtn").style.display = "block";
+    };
+
+    document.getElementById("verifyOtpBtn").onclick = function () {
+      const enteredOtp = document.getElementById("otpInput").value.trim();
+
+      if (enteredOtp === generatedOtp) {
+        localStorage.setItem("aaiUserName", "User");
+        localStorage.setItem("aaiUserContact", document.getElementById("phone").value);
+
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("loginStatus").innerText =
+          "❌ Incorrect OTP";
+      }
+    };
+  </script>
+
+</body>
+</html>
+

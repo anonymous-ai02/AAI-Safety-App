@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AAI</title>
+  <p id="welcomeUser"></p>
+
+<script>
+  const name = localStorage.getItem("aaiUserName");
+  if (name) {
+    document.getElementById("welcomeUser").innerText =
+      "👋 Welcome, " + name;
+  }
+</script>
+
+</head>
+<script>
+  const userName = localStorage.getItem("aaiUserName");
+
+  if (!userName) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<body>
+
+  <h1>AAI</h1>
+  <p>AI Assisted Emergency Safety System</p>
+
+  <!-- Emergency Contact -->
+  <h3>Emergency Contact</h3>
+  <input type="text" id="contactNumber" placeholder="Enter WhatsApp number with country code">
+  <button id="saveContactBtn">Save Emergency Contact</button>
+  <p id="contactStatus"></p>
+
+  <hr>
+
+  <!-- Safety Mode -->
+  <button id="activateBtn">Activate Safety Mode</button>
+  <p id="status">Status: OFF</p>
+
+  <!-- Auto Trigger Timer -->
+  <button id="autoTriggerBtn" style="display:none;">
+    Auto-Trigger Emergency (10 sec)
+  </button>
+
+  <p id="timerText"></p>
+
+  <!-- Location -->
+  <p id="locationText"></p>
+
+  <!-- Emergency Section -->
+  <div id="emergencyBox"
+       style="display:none; border:2px solid red; padding:10px; margin-top:10px;">
+
+    <p><strong>🚨 Emergency Active</strong></p>
+
+    <p id="alertMessage"></p>
+
+    <p style="font-size:12px; color:gray;">
+      ⚠️ In the mobile app version, the actions below work automatically.
+    </p>
+
+    <!-- Send AI alert -->
+    <p style="font-size:12px; color:gray;">
+      📩 Alert is auto-sent to emergency contact in app version
+    </p>
+    <a id="sendAIAlert" target="_blank">📩 Send AI Alert (Web)</a>
+    <br><br>
+
+    <!-- Save recording -->
+    <p style="font-size:12px; color:gray;">
+      🎥 Audio & video are auto-saved and uploaded in app version
+    </p>
+    <button id="saveRecordingBtn">💾 Save Audio/Video (Web)</button>
+    <br><br>
+
+    <!-- Send recording -->
+    <p style="font-size:12px; color:gray;">
+      📤 Audio & video are auto-sent to emergency contact in app version
+    </p>
+    <a id="sendRecordingBtn" target="_blank">
+      📤 Send Audio & Video (Web)
+    </a>
+    <br><br>
+
+    <!-- App-only auto send -->
+    <button id="autoSendAppBtn" disabled>
+      🚀 Auto-Send Audio & Video (App Version)
+    </button>
+
+    <p style="font-size:12px; color:gray;">
+      *Automatic media sending is supported in the mobile app version
+    </p>
+
+    <br>
+
+    <!-- Call emergency -->
+    <p style="font-size:12px; color:gray;">
+      📞 Emergency call is auto-dialed in app version
+    </p>
+    <a href="tel:112">📞 Call Emergency (Web)</a>
+    <br><br>
+
+    <p id="recordingStatus" style="color:red; font-weight:bold;"></p>
+<p id="recordingTimer">⏱️ 00:00</p>
+
+<!-- Video Preview -->
+<video id="videoPreview" autoplay muted width="250"></video>
+
+  </div>
+
+  <script src="script.js"></script>
+  
+
+</body>
+</html>
+
+
